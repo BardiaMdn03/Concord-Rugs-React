@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+<<<<<<< HEAD
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,4 +12,2260 @@
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
+=======
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Concord Rugs Inc. — Woven with Tradition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Cinzel+Decorative:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --midnight: #12111A;
+    --deep-navy: #1C1B2E;
+    --ivory: #F6EDD8;
+    --ivory-dark: #EBD9B4;
+    --gold: #C4973A;
+    --gold-light: #E0B84A;
+    --burgundy: #7C1D2E;
+    --burgundy-light: #9E2A3F;
+    --terracotta: #A0522D;
+    --teal: #2A6B6B;
+    --text-dark: #1C1B2E;
+    --text-mid: #4A3F35;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    background: var(--midnight);
+    color: var(--ivory);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 5%;
+    background: linear-gradient(to bottom, rgba(18,17,26,0.97), rgba(18,17,26,0));
+    transition: background 0.4s;
+  }
+  nav.scrolled { background: rgba(18,17,26,0.97); border-bottom: 1px solid rgba(196,151,58,0.2); }
+
+  .nav-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .nav-logo span { display: block; font-size: 0.6rem; font-weight: 400; letter-spacing: 0.35em; color: var(--ivory-dark); margin-top: 2px; }
+
+  nav ul {
+    display: flex; gap: 0.3rem; list-style: none; align-items: center;
+  }
+  nav ul .filter-btn {
+    font-size: 0.62rem;
+    padding: 8px 14px;
+    background: rgba(124,29,46,0.6);
+    border: none;
+    color: rgba(246,237,216,0.85);
+    letter-spacing: 0.18em;
+  }
+  nav ul .filter-btn:hover {
+    background: var(--burgundy);
+    color: var(--gold-light);
+  }
+  nav ul .filter-btn.active {
+    background: var(--burgundy);
+    color: var(--gold);
+    box-shadow: inset 0 -2px 0 var(--gold);
+  }
+  nav ul .filter-btn.contact {
+    background: var(--gold);
+    color: var(--midnight);
+    font-weight: 700;
+  }
+  nav ul .filter-btn.contact:hover {
+    background: var(--gold-light);
+    color: var(--midnight);
+  }
+  nav a {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ivory);
+    text-decoration: none;
+    opacity: 0.75;
+    transition: opacity 0.2s, color 0.2s;
+  }
+  nav a:hover { opacity: 1; color: var(--gold); }
+
+  .nav-right { display: flex; align-items: center; gap: 1.5rem; }
+
+  .cart-btn {
+    position: relative; background: none; border: 1px solid rgba(196,151,58,0.4);
+    color: var(--gold); cursor: pointer; padding: 8px 14px;
+    display: flex; align-items: center; gap: 0.5rem;
+    font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 0.2em;
+    text-transform: uppercase; transition: border-color 0.2s, background 0.2s;
+  }
+  .cart-btn:hover { border-color: var(--gold); background: rgba(196,151,58,0.08); }
+  .cart-count {
+    background: var(--burgundy); color: #fff;
+    font-size: 0.55rem; font-family: 'Cinzel', serif;
+    min-width: 18px; height: 18px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    padding: 0 3px;
+  }
+  .cart-count.hidden { display: none; }
+
+  /* ── ADD TO CART TOAST ── */
+  .cart-toast {
+    position: fixed;
+    top: 80px;
+    right: 24px;
+    z-index: 300;
+    background: #1C1B2E;
+    border: 1px solid rgba(196,151,58,0.5);
+    color: var(--ivory);
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 12px 20px 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .cart-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .cart-toast-icon {
+    width: 20px; height: 20px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .cart-toast-icon svg { width: 11px; height: 11px; }
+
+  /* Cart button pulse when item added */
+  @keyframes cart-pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(196,151,58,0.7); }
+    60%  { box-shadow: 0 0 0 8px rgba(196,151,58,0); }
+    100% { box-shadow: 0 0 0 0 rgba(196,151,58,0); }
+  }
+  .cart-btn.pulse { animation: cart-pulse 0.5s ease-out; }
+
+  /* ── HERO FILTER BUTTONS ── */
+  .hero-filters {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    justify-content: center; align-items: center;
+  }
+  .filter-btn {
+    font-family: 'Cinzel', serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ivory-dark);
+    border: none;
+    background: rgba(124,29,46,0.75);
+    padding: 9px 18px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+    white-space: nowrap;
+  }
+  .filter-btn:hover {
+    background: var(--burgundy);
+    color: var(--gold-light);
+  }
+  .filter-btn.active {
+    background: var(--burgundy);
+    color: var(--gold);
+    box-shadow: inset 0 -2px 0 var(--gold);
+  }
+  .filter-btn.contact {
+    background: var(--gold);
+    color: var(--midnight);
+    font-weight: 700;
+  }
+  .filter-btn.contact:hover {
+    background: var(--gold-light);
+    color: var(--midnight);
+  }
+
+  /* ── CART DRAWER ── */
+  .cart-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+    z-index: 199; opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .cart-overlay.open { opacity: 1; pointer-events: all; }
+
+  .cart-drawer {
+    position: fixed; top: 0; right: 0; bottom: 0; width: min(480px, 100vw);
+    background: #1A1828;
+    border-left: 1px solid rgba(196,151,58,0.2);
+    z-index: 200; display: flex; flex-direction: column;
+    transform: translateX(100%); transition: transform 0.35s cubic-bezier(.4,0,.2,1);
+  }
+  .cart-drawer.open { transform: translateX(0); }
+
+  .cart-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 24px;
+    border-bottom: 1px solid rgba(196,151,58,0.15);
+  }
+  .cart-header h2 {
+    font-family: 'Cinzel', serif; font-size: 0.85rem; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--gold);
+  }
+  .cart-close {
+    background: none; border: none; color: rgba(246,237,216,0.5);
+    font-size: 1.4rem; cursor: pointer; line-height: 1; padding: 4px;
+    transition: color 0.2s;
+  }
+  .cart-close:hover { color: var(--ivory); }
+
+  .cart-items { flex: 1; overflow-y: auto; padding: 16px 24px; }
+  .cart-items::-webkit-scrollbar { width: 4px; }
+  .cart-items::-webkit-scrollbar-track { background: transparent; }
+  .cart-items::-webkit-scrollbar-thumb { background: rgba(196,151,58,0.3); }
+
+  .cart-empty {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    height: 200px; gap: 1rem;
+    font-style: italic; color: rgba(246,237,216,0.35); font-size: 0.9rem;
+    text-align: center;
+  }
+  .cart-empty svg { opacity: 0.2; }
+
+  .cart-item {
+    display: grid; grid-template-columns: 52px 1fr auto;
+    gap: 1rem; align-items: start;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(196,151,58,0.1);
+  }
+  .cart-item-thumb {
+    width: 52px; height: 68px;
+    background: #2A2540;
+    border: 1px solid rgba(196,151,58,0.2);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .cart-item-thumb svg { width: 36px; height: 36px; opacity: 0.6; }
+  .cart-item-info h4 {
+    font-family: 'Cinzel', serif; font-size: 0.75rem; letter-spacing: 0.1em;
+    color: var(--ivory); margin-bottom: 3px;
+  }
+  .cart-item-info .item-tag {
+    font-size: 0.65rem; color: var(--gold); opacity: 0.7;
+    font-family: 'Cinzel', serif; letter-spacing: 0.15em; text-transform: uppercase;
+    display: block; margin-bottom: 8px;
+  }
+  .cart-item-qty {
+    display: flex; align-items: center; gap: 6px;
+  }
+  .qty-btn {
+    width: 24px; height: 24px; background: rgba(196,151,58,0.1);
+    border: 1px solid rgba(196,151,58,0.3); color: var(--gold);
+    font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: background 0.15s; line-height: 1; font-family: monospace;
+  }
+  .qty-btn:hover { background: rgba(196,151,58,0.25); }
+  .qty-input {
+    width: 46px; height: 24px;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(196,151,58,0.3);
+    color: var(--ivory); font-family: 'Libre Baskerville', serif; font-size: 0.8rem;
+    text-align: center; outline: none;
+  }
+  .qty-input:focus { border-color: var(--gold); }
+  .cart-item-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+  .cart-item-price {
+    font-family: 'Cinzel', serif; font-size: 0.8rem; color: var(--gold); white-space: nowrap;
+  }
+  .cart-item-remove {
+    background: none; border: none; color: rgba(246,237,216,0.3);
+    font-size: 0.7rem; cursor: pointer; font-family: 'Cinzel', serif;
+    letter-spacing: 0.1em; text-transform: uppercase; padding: 2px 0;
+    transition: color 0.2s;
+  }
+  .cart-item-remove:hover { color: var(--burgundy-light); }
+
+  .cart-footer { padding: 16px 24px; border-top: 1px solid rgba(196,151,58,0.15); }
+
+  .discount-row {
+    display: flex; gap: 8px; margin-bottom: 16px;
+  }
+  .discount-input {
+    flex: 1; background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(196,151,58,0.2); color: var(--ivory);
+    font-family: 'Libre Baskerville', serif; font-size: 0.82rem;
+    padding: 9px 12px; outline: none; transition: border-color 0.2s;
+    text-transform: uppercase; letter-spacing: 0.1em;
+  }
+  .discount-input::placeholder { text-transform: none; letter-spacing: 0; color: rgba(246,237,216,0.3); font-size: 0.78rem; }
+  .discount-input:focus { border-color: rgba(196,151,58,0.5); }
+  .discount-apply {
+    font-family: 'Cinzel', serif; font-size: 0.62rem; letter-spacing: 0.2em;
+    text-transform: uppercase; background: rgba(196,151,58,0.15);
+    border: 1px solid rgba(196,151,58,0.4); color: var(--gold);
+    padding: 9px 16px; cursor: pointer; transition: background 0.2s;
+    white-space: nowrap;
+  }
+  .discount-apply:hover { background: rgba(196,151,58,0.28); }
+
+  .discount-msg {
+    font-size: 0.75rem; margin-bottom: 12px;
+    font-style: italic; min-height: 18px;
+  }
+  .discount-msg.success { color: #6dbf8a; }
+  .discount-msg.error { color: #e07070; }
+
+  .cart-totals { margin-bottom: 16px; }
+  .cart-totals-row {
+    display: flex; justify-content: space-between;
+    font-size: 0.82rem; color: rgba(246,237,216,0.65);
+    padding: 4px 0;
+  }
+  .cart-totals-row.total {
+    font-family: 'Cinzel', serif; font-size: 0.95rem;
+    color: var(--ivory); border-top: 1px solid rgba(196,151,58,0.2);
+    margin-top: 6px; padding-top: 10px;
+  }
+  .cart-totals-row .savings { color: #6dbf8a; }
+
+  .cart-checkout {
+    width: 100%; padding: 14px;
+    font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.3em;
+    text-transform: uppercase; background: var(--gold); color: var(--midnight);
+    border: none; cursor: pointer; transition: background 0.2s;
+  }
+  .cart-checkout:hover { background: var(--gold-light); }
+  .cart-checkout:disabled { background: rgba(196,151,58,0.3); cursor: default; color: rgba(18,17,26,0.5); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative;
+    z-index: 2;
+    background: radial-gradient(ellipse at 50% 60%, #211E38 0%, #12111A 70%);
+    padding-top: 90px;
+  }
+
+  .hero-border-top {
+    position: absolute; top: 0; left: 0; right: 0; height: 4px; z-index: 3;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--burgundy), var(--gold), transparent);
+  }
+
+  /* ── SIDE RUG (fixed left, scroll-driven unroll) ── */
+  #rugCanvas {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 52px;
+    height: 100vh;
+    z-index: 5;
+    pointer-events: none;
+    display: block;
+  }
+
+  /* ── TURKISH RUG (fixed right, scroll-driven unroll) ── */
+  #rugCanvasRight {
+    position: fixed;
+    right: 0;
+    top: 0;
+    width: 52px;
+    height: 100vh;
+    z-index: 5;
+    pointer-events: none;
+    display: block;
+  }
+
+  /* Medallion */
+  .medallion-wrap {
+    position: relative; width: min(380px, 70vw); height: min(380px, 70vw);
+    margin-bottom: 2rem;
+  }
+  .medallion-wrap svg {
+    width: 100%; height: 100%;
+    filter: drop-shadow(0 0 40px rgba(196,151,58,0.25));
+    animation: medallion-spin 80s linear infinite;
+  }
+  @keyframes medallion-spin { to { transform: rotate(360deg); } }
+
+  .hero-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    opacity: 0.9;
+  }
+
+  .hero h1 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.15;
+    letter-spacing: 0.05em;
+    color: var(--ivory);
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-tagline {
+    font-family: 'Libre Baskerville', serif;
+    font-style: italic;
+    font-size: clamp(0.9rem, 1.8vw, 1.15rem);
+    color: var(--ivory-dark);
+    opacity: 0.75;
+    letter-spacing: 0.05em;
+    margin-bottom: 2.5rem;
+    text-align: center;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--midnight);
+    background: var(--gold);
+    padding: 14px 36px;
+    text-decoration: none;
+    transition: background 0.25s, transform 0.2s;
+  }
+  .hero-cta:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .hero-cta-ghost {
+    display: inline-block;
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(196,151,58,0.5);
+    padding: 13px 36px;
+    text-decoration: none;
+    margin-left: 1rem;
+    transition: border-color 0.25s, color 0.25s;
+  }
+  .hero-cta-ghost:hover { border-color: var(--gold); color: var(--gold-light); }
+
+  .hero-scroll {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+    font-family: 'Cinzel', serif; font-size: 0.55rem; letter-spacing: 0.3em;
+    text-transform: uppercase; color: rgba(196,151,58,0.5);
+  }
+  .hero-scroll::after {
+    content: ''; display: block; width: 1px; height: 40px;
+    background: linear-gradient(to bottom, rgba(196,151,58,0.5), transparent);
+    animation: scroll-line 2s ease-in-out infinite;
+  }
+  @keyframes scroll-line { 0%,100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+  /* ── DIVIDER ── */
+  .ornamental-divider {
+    display: flex; align-items: center; justify-content: center;
+    gap: 1rem; padding: 0 5%;
+  }
+  .ornamental-divider::before,
+  .ornamental-divider::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(to right, transparent, rgba(196,151,58,0.4));
+  }
+  .ornamental-divider::after { background: linear-gradient(to left, transparent, rgba(196,151,58,0.4)); }
+  .ornamental-divider .gem {
+    width: 8px; height: 8px;
+    background: var(--gold); transform: rotate(45deg);
+  }
+
+  /* ── INTRO / HERITAGE ── */
+  .section-heritage {
+    background: var(--deep-navy);
+    padding: 100px 5%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .section-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+  }
+
+  .section-heritage h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.6rem, 3vw, 2.8rem);
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--ivory);
+    margin-bottom: 1.5rem;
+  }
+
+  .section-heritage p {
+    font-size: 1.0rem;
+    line-height: 1.9;
+    color: rgba(246,237,216,0.75);
+    margin-bottom: 1rem;
+  }
+
+  .heritage-visual {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .heritage-frame {
+    width: 100%; max-width: 380px;
+    aspect-ratio: 3/4;
+    background: linear-gradient(135deg, #2A1F3D, #1A1530);
+    border: 1px solid rgba(196,151,58,0.3);
+    position: relative;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .heritage-frame::before {
+    content: ''; position: absolute; inset: 12px;
+    border: 1px solid rgba(196,151,58,0.2);
+    pointer-events: none;
+  }
+
+  /* ── COLLECTIONS ── */
+  .section-collections {
+    background: var(--midnight);
+    padding: 100px 5%;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+  .section-header h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.8rem, 3vw, 3rem);
+    font-weight: 600;
+    color: var(--ivory);
+    margin-bottom: 0.8rem;
+  }
+  .section-header p {
+    color: rgba(246,237,216,0.6);
+    font-style: italic;
+    font-size: 1rem;
+  }
+
+  .collections-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .collection-card {
+    position: relative;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    cursor: pointer;
+    background: #1A1530;
+    display: flex; align-items: flex-end;
+  }
+
+  .collection-card-bg {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.6s ease;
+  }
+  .collection-card:hover .collection-card-bg { transform: scale(1.04); }
+
+  .collection-card-bg svg {
+    width: 100%; height: 100%;
+    opacity: 0.65;
+  }
+
+  .collection-card-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(18,17,26,0.9) 0%, rgba(18,17,26,0.2) 50%, transparent 100%);
+    transition: background 0.4s;
+  }
+  .collection-card:hover .collection-card-overlay {
+    background: linear-gradient(to top, rgba(124,29,46,0.85) 0%, rgba(18,17,26,0.3) 60%, transparent 100%);
+  }
+
+  .collection-card-content {
+    position: relative; z-index: 2;
+    padding: 2rem;
+  }
+  .collection-card-content h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--ivory);
+    margin-bottom: 0.3rem;
+  }
+  .collection-card-content p {
+    font-size: 0.8rem;
+    color: rgba(246,237,216,0.65);
+    line-height: 1.5;
+    font-style: italic;
+  }
+  .collection-card-tag {
+    display: inline-block;
+    font-family: 'Cinzel', serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(196,151,58,0.4);
+    padding: 4px 10px;
+    margin-bottom: 0.75rem;
+  }
+
+  /* ── WHY US ── */
+  .section-why {
+    background: var(--ivory);
+    padding: 100px 5%;
+    color: var(--text-dark);
+  }
+  .section-why .section-label { color: var(--burgundy); }
+  .section-why h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.8rem, 3vw, 3rem);
+    font-weight: 600;
+    color: var(--text-dark);
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3rem;
+  }
+
+  .why-item {
+    text-align: center;
+  }
+
+  .why-icon {
+    width: 60px; height: 60px;
+    margin: 0 auto 1.5rem;
+    border: 1px solid var(--burgundy);
+    display: flex; align-items: center; justify-content: center;
+    transform: rotate(45deg);
+  }
+  .why-icon svg { transform: rotate(-45deg); width: 28px; height: 28px; }
+
+  .why-item h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--text-dark);
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+  }
+  .why-item p {
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: var(--text-mid);
+  }
+
+  /* ── TESTIMONIAL ── */
+  .section-testimonial {
+    background: var(--burgundy);
+    padding: 90px 5%;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .section-testimonial::before {
+    content: '"';
+    position: absolute; top: -1rem; left: 50%; transform: translateX(-50%);
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 18rem;
+    color: rgba(255,255,255,0.04);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .testimonial-quote {
+    font-family: 'Libre Baskerville', serif;
+    font-style: italic;
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    line-height: 1.7;
+    color: var(--ivory);
+    max-width: 760px;
+    margin: 0 auto 2rem;
+    position: relative;
+  }
+
+  .testimonial-author {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: rgba(246,237,216,0.7);
+  }
+
+  /* ── PROCESS ── */
+  .section-process {
+    background: var(--deep-navy);
+    padding: 100px 5%;
+  }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-top: 4rem;
+    position: relative;
+  }
+  .process-steps::after {
+    content: ''; position: absolute;
+    top: 28px; left: 12.5%; right: 12.5%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(196,151,58,0.4) 20%, rgba(196,151,58,0.4) 80%, transparent);
+    pointer-events: none;
+  }
+
+  .process-step { text-align: center; position: relative; }
+
+  .step-number {
+    width: 56px; height: 56px;
+    border: 1px solid rgba(196,151,58,0.5);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    color: var(--gold);
+    background: var(--deep-navy);
+    position: relative; z-index: 1;
+  }
+
+  .process-step h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    font-weight: 600;
+    color: var(--ivory);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .process-step p {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: rgba(246,237,216,0.6);
+  }
+
+  /* ── CONTACT ── */
+  .section-contact {
+    background: var(--midnight);
+    padding: 100px 5%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .contact-info h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.6rem, 3vw, 2.8rem);
+    font-weight: 600;
+    color: var(--ivory);
+    margin-bottom: 1.5rem;
+  }
+  .contact-info p {
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: rgba(246,237,216,0.65);
+    margin-bottom: 2.5rem;
+  }
+
+  .contact-detail {
+    display: flex; align-items: flex-start; gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .contact-detail-icon {
+    width: 36px; height: 36px; flex-shrink: 0;
+    border: 1px solid rgba(196,151,58,0.35);
+    display: flex; align-items: center; justify-content: center;
+    transform: rotate(45deg);
+  }
+  .contact-detail-icon svg { transform: rotate(-45deg); width: 16px; height: 16px; }
+  .contact-detail-text { font-size: 0.9rem; line-height: 1.6; color: rgba(246,237,216,0.75); }
+  .contact-detail-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+
+  .contact-form input,
+  .contact-form textarea,
+  .contact-form select {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(196,151,58,0.2);
+    color: var(--ivory);
+    font-family: 'Libre Baskerville', serif;
+    font-size: 0.9rem;
+    padding: 14px 18px;
+    margin-bottom: 1rem;
+    outline: none;
+    transition: border-color 0.25s;
+    appearance: none;
+  }
+  .contact-form input::placeholder,
+  .contact-form textarea::placeholder { color: rgba(246,237,216,0.35); }
+  .contact-form input:focus,
+  .contact-form textarea:focus,
+  .contact-form select:focus { border-color: rgba(196,151,58,0.6); }
+  .contact-form select option { background: var(--midnight); color: var(--ivory); }
+  .contact-form textarea { min-height: 130px; resize: vertical; }
+  .contact-form .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .btn-submit {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--midnight);
+    background: var(--gold);
+    border: none;
+    padding: 16px 40px;
+    cursor: pointer;
+    transition: background 0.25s, transform 0.2s;
+    width: 100%;
+  }
+  .btn-submit:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0D0C14;
+    padding: 60px 5% 30px;
+    border-top: 1px solid rgba(196,151,58,0.15);
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+  .footer-brand h3 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .footer-brand p {
+    font-size: 0.85rem;
+    line-height: 1.75;
+    color: rgba(246,237,216,0.45);
+    font-style: italic;
+  }
+  .footer-col h4 {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 0.6rem; }
+  .footer-col a {
+    font-size: 0.85rem;
+    color: rgba(246,237,216,0.5);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--ivory); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(196,151,58,0.1);
+    padding-top: 1.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-bottom p {
+    font-size: 0.75rem;
+    color: rgba(246,237,216,0.3);
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.1em;
+  }
+
+  /* ── CATEGORY HEADINGS ── */
+  .category-block { margin-bottom: 4rem; }
+
+  .category-heading {
+    display: flex; align-items: center; gap: 1.2rem;
+    margin-bottom: 2rem;
+  }
+  .category-heading-line {
+    flex: 1; height: 1px;
+    background: linear-gradient(to right, transparent, rgba(196,151,58,0.35));
+  }
+  .category-heading:first-child .category-heading-line:last-child,
+  .category-heading .category-heading-line:last-child {
+    background: linear-gradient(to left, transparent, rgba(196,151,58,0.35));
+  }
+  .category-heading-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    white-space: nowrap;
+    padding: 6px 18px;
+    border: 1px solid rgba(196,151,58,0.3);
+    background: rgba(196,151,58,0.06);
+  }
+
+  /* ── CARD PRICE + ATC ── */
+  .card-price {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--gold-light);
+    margin-top: 0.6rem;
+    letter-spacing: 0.05em;
+  }
+  .card-atc {
+    display: block; width: 100%; margin-top: 0.6rem;
+    font-family: 'Cinzel', serif; font-size: 0.58rem;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    background: rgba(196,151,58,0.15);
+    border: 1px solid rgba(196,151,58,0.45);
+    color: var(--gold); padding: 8px 0; cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  .card-atc:hover { background: rgba(196,151,58,0.3); color: var(--gold-light); }
+
+  /* responsive */
+  @media (max-width: 900px) {
+    .section-heritage, .section-contact { grid-template-columns: 1fr; gap: 3rem; }
+    .collections-grid { grid-template-columns: 1fr 1fr; }
+    .why-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .process-steps::after { display: none; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    nav ul { display: none; }
+    .hero-cta-ghost { margin-left: 0; margin-top: 0.75rem; }
+  }
+  @media (max-width: 600px) {
+    .collections-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .contact-form .form-row { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .medallion-wrap svg { animation: none; }
+    .rug-top, .rug-bottom { transform: rotateX(0deg) !important; filter: none !important; }
+    .rug-shadow { opacity: 0.7 !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Concord Rugs<span>Est. Toronto · Ontario</span></a>
+  <div class="nav-right">
+    <ul>
+      <li><a href="#cat-bestsellers" class="filter-btn" data-filter="bestsellers">Best Sellers</a></li>
+      <li><a href="#collections" class="filter-btn" data-filter="all">Products</a></li>
+      <li><a href="#cat-persian" class="filter-btn" data-filter="persian">Persian Rugs</a></li>
+      <li><a href="#cat-turkish" class="filter-btn" data-filter="turkish">Turkish Rugs</a></li>
+      <li><a href="#cat-other" class="filter-btn" data-filter="other">Other</a></li>
+      <li><a href="#contact" class="filter-btn contact">Contact Us</a></li>
+    </ul>
+    <button class="cart-btn" id="cartToggle" onclick="openCart()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/>
+      </svg>
+      Cart <span class="cart-count hidden" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ADD TO CART TOAST -->
+<div class="cart-toast" id="cartToast">
+  <div class="cart-toast-icon">
+    <svg viewBox="0 0 12 12" fill="none" stroke="#12111A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="2,6 5,9 10,3"/>
+    </svg>
+  </div>
+  <span id="cartToastMsg">Added to cart</span>
+</div>
+
+<!-- SIDE RUG CANVAS -->
+<canvas id="rugCanvas" aria-hidden="true"></canvas>
+<!-- TURKISH RUG CANVAS RIGHT -->
+<canvas id="rugCanvasRight" aria-hidden="true"></canvas>
+
+<section class="hero">
+  <div class="hero-border-top"></div>
+  <div class="medallion-wrap">
+    <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+      <!-- Background circle -->
+      <circle cx="250" cy="250" r="240" fill="none" stroke="#C4973A" stroke-width="0.5" opacity="0.3"/>
+      <circle cx="250" cy="250" r="220" fill="none" stroke="#C4973A" stroke-width="0.8" opacity="0.2"/>
+
+      <!-- Outer ring pattern -->
+      <g>
+        <circle cx="250" cy="250" r="200" fill="none" stroke="#C4973A" stroke-width="1.5" opacity="0.5"/>
+        <!-- 16 petals outer -->
+        <g id="outer-petals">
+          <ellipse cx="250" cy="60" rx="10" ry="22" fill="#C4973A" opacity="0.4" transform="rotate(0 250 250)"/>
+          <ellipse cx="250" cy="60" rx="10" ry="22" fill="#C4973A" opacity="0.4" transform="rotate(22.5 250 250)"/>
+          <ellipse cx="250" cy="60" rx="10" ry="22" fill="#C4973A" opacity="0.4" transform="rotate(45 250 250)"/>
+          <ellipse cx="250" cy="60" rx="10" ry="22" fill="#C4973A" opacity="0.4" transform="rotate(67.5 250 250)"/>
+          <ellipse cx="250" cy="60" rx="10" ry="22" fill="#C4973A" opacity="0.4" transform="rotate(90 250 250)"/>
+          <ellipse cx="250" cy="60" rx="10" ry="22" fill="#C4973A" opacity="0.4" transform="rotate(112.5 250 250)"/>
+          <ellipse cx="250" cy="60" rx="10" ry="22" fill="#C4973A" opacity="0.4" transform="rotate(135 250 250)"/>
+          <ellipse cx="250" cy="60" rx="10" ry="22" fill="#C4973A" opacity="0.4" transform="rotate(157.5 250 250)"/>
+          <ellipse cx="250" cy="60" rx="10" ry="22" fill="#C4973A" opacity="0.4" transform="rotate(180 250 250)"/>
+          <ellipse cx="250" cy="60" rx="10" ry="22" fill="#C4973A" opacity="0.4" transform="rotate(202.5 250 250)"/>
+          <ellipse cx="250" cy="60" rx="10" ry="22" fill="#C4973A" opacity="0.4" transform="rotate(225 250 250)"/>
+          <ellipse cx="250" cy="60" rx="10" ry="22" fill="#C4973A" opacity="0.4" transform="rotate(247.5 250 250)"/>
+          <ellipse cx="250" cy="60" rx="10" ry="22" fill="#C4973A" opacity="0.4" transform="rotate(270 250 250)"/>
+          <ellipse cx="250" cy="60" rx="10" ry="22" fill="#C4973A" opacity="0.4" transform="rotate(292.5 250 250)"/>
+          <ellipse cx="250" cy="60" rx="10" ry="22" fill="#C4973A" opacity="0.4" transform="rotate(315 250 250)"/>
+          <ellipse cx="250" cy="60" rx="10" ry="22" fill="#C4973A" opacity="0.4" transform="rotate(337.5 250 250)"/>
+        </g>
+      </g>
+
+      <!-- Mid ring - 8-pointed star / compass rose -->
+      <g opacity="0.8">
+        <circle cx="250" cy="250" r="150" fill="none" stroke="#7C1D2E" stroke-width="1" opacity="0.6"/>
+        <!-- 8-pointed star -->
+        <polygon points="250,105 262,238 250,270 238,238" fill="#7C1D2E" opacity="0.5"/>
+        <polygon points="250,105 262,238 250,270 238,238" fill="#7C1D2E" opacity="0.5" transform="rotate(45 250 250)"/>
+        <polygon points="250,105 262,238 250,270 238,238" fill="#7C1D2E" opacity="0.5" transform="rotate(90 250 250)"/>
+        <polygon points="250,105 262,238 250,270 238,238" fill="#7C1D2E" opacity="0.5" transform="rotate(135 250 250)"/>
+        <polygon points="250,105 262,238 250,270 238,238" fill="#7C1D2E" opacity="0.5" transform="rotate(180 250 250)"/>
+        <polygon points="250,105 262,238 250,270 238,238" fill="#7C1D2E" opacity="0.5" transform="rotate(225 250 250)"/>
+        <polygon points="250,105 262,238 250,270 238,238" fill="#7C1D2E" opacity="0.5" transform="rotate(270 250 250)"/>
+        <polygon points="250,105 262,238 250,270 238,238" fill="#7C1D2E" opacity="0.5" transform="rotate(315 250 250)"/>
+      </g>
+
+      <!-- Inner ring - arabesque 8 petals -->
+      <g>
+        <circle cx="250" cy="250" r="100" fill="none" stroke="#C4973A" stroke-width="1.5" opacity="0.7"/>
+        <ellipse cx="250" cy="160" rx="14" ry="34" fill="#C4973A" opacity="0.6" transform="rotate(0 250 250)"/>
+        <ellipse cx="250" cy="160" rx="14" ry="34" fill="#C4973A" opacity="0.6" transform="rotate(45 250 250)"/>
+        <ellipse cx="250" cy="160" rx="14" ry="34" fill="#C4973A" opacity="0.6" transform="rotate(90 250 250)"/>
+        <ellipse cx="250" cy="160" rx="14" ry="34" fill="#C4973A" opacity="0.6" transform="rotate(135 250 250)"/>
+        <ellipse cx="250" cy="160" rx="14" ry="34" fill="#C4973A" opacity="0.6" transform="rotate(180 250 250)"/>
+        <ellipse cx="250" cy="160" rx="14" ry="34" fill="#C4973A" opacity="0.6" transform="rotate(225 250 250)"/>
+        <ellipse cx="250" cy="160" rx="14" ry="34" fill="#C4973A" opacity="0.6" transform="rotate(270 250 250)"/>
+        <ellipse cx="250" cy="160" rx="14" ry="34" fill="#C4973A" opacity="0.6" transform="rotate(315 250 250)"/>
+      </g>
+
+      <!-- Core star -->
+      <g>
+        <circle cx="250" cy="250" r="55" fill="#1C1B2E"/>
+        <circle cx="250" cy="250" r="52" fill="none" stroke="#C4973A" stroke-width="1.5" opacity="0.9"/>
+        <polygon points="250,200 258,244 250,260 242,244" fill="#C4973A" opacity="0.9"/>
+        <polygon points="250,200 258,244 250,260 242,244" fill="#C4973A" opacity="0.9" transform="rotate(60 250 250)"/>
+        <polygon points="250,200 258,244 250,260 242,244" fill="#C4973A" opacity="0.9" transform="rotate(120 250 250)"/>
+        <polygon points="250,200 258,244 250,260 242,244" fill="#C4973A" opacity="0.9" transform="rotate(180 250 250)"/>
+        <polygon points="250,200 258,244 250,260 242,244" fill="#C4973A" opacity="0.9" transform="rotate(240 250 250)"/>
+        <polygon points="250,200 258,244 250,260 242,244" fill="#C4973A" opacity="0.9" transform="rotate(300 250 250)"/>
+        <!-- Center jewel -->
+        <circle cx="250" cy="250" r="18" fill="#7C1D2E"/>
+        <circle cx="250" cy="250" r="10" fill="#C4973A" opacity="0.9"/>
+        <circle cx="250" cy="250" r="4" fill="#F6EDD8"/>
+      </g>
+
+      <!-- Corner ornaments (rotated diamonds) -->
+      <rect x="236" y="20" width="28" height="28" fill="none" stroke="#C4973A" stroke-width="1" opacity="0.5" transform="rotate(45 250 34)"/>
+      <rect x="236" y="452" width="28" height="28" fill="none" stroke="#C4973A" stroke-width="1" opacity="0.5" transform="rotate(45 250 466)"/>
+      <rect x="18" y="236" width="28" height="28" fill="none" stroke="#C4973A" stroke-width="1" opacity="0.5" transform="rotate(45 32 250)"/>
+      <rect x="454" y="236" width="28" height="28" fill="none" stroke="#C4973A" stroke-width="1" opacity="0.5" transform="rotate(45 468 250)"/>
+    </svg>
+  </div>
+
+  <p class="hero-eyebrow">Persian &amp; Turkish Handcrafted Rugs</p>
+  <h1>Concord Rugs</h1>
+  <p class="hero-tagline">"Woven with Tradition. Sold with Integrity."</p>
+
+</section>
+
+<!-- CART OVERLAY + DRAWER -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h2>Your Cart</h2>
+    <button class="cart-close" onclick="closeCart()">×</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty" id="cartEmpty">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/>
+      </svg>
+      <p>Your cart is empty.<br>Browse our collections to add pieces.</p>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="discount-row">
+      <input class="discount-input" id="discountInput" type="text" placeholder="Discount code">
+      <button class="discount-apply" onclick="applyDiscount()">Apply</button>
+    </div>
+    <div class="discount-msg" id="discountMsg"></div>
+    <div class="cart-totals" id="cartTotals" style="display:none;">
+      <div class="cart-totals-row"><span>Subtotal</span><span id="subtotalVal">$0</span></div>
+      <div class="cart-totals-row" id="discountRow" style="display:none;">
+        <span>Discount (<span id="discountLabel"></span>)</span>
+        <span class="savings" id="discountVal"></span>
+      </div>
+      <div class="cart-totals-row"><span>Tax (13% HST)</span><span id="taxVal">$0.00</span></div>
+      <div class="cart-totals-row total"><span>Total</span><span id="totalVal">$0</span></div>
+    </div>
+    <button class="cart-checkout" id="checkoutBtn" disabled onclick="alert('Checkout coming soon!')">Proceed to Checkout</button>
+  </div>
+</div>
+
+<!-- HERITAGE -->
+<section class="section-heritage" id="heritage">
+  <div>
+    <p class="section-label">Our Heritage</p>
+    <h2>Centuries of craft, brought to your home</h2>
+    <p>Each rug in our collection carries the memory of the hands that made it — weavers working within traditions passed down through generations in Persia and Anatolia, where the art of knotting pile into pattern predates recorded history.</p>
+    <p>At Concord Rugs, we source directly from master artisans and established looms across Iran and Turkey. Every piece is authenticated, hand-inspected, and chosen for the integrity of its dyes, the density of its pile, and the vitality of its design.</p>
+    <p>We've been serving Canadian homes and collectors since our founding, building relationships on honest expertise rather than showroom pressure.</p>
+  </div>
+  <div class="heritage-visual">
+    <div class="heritage-frame">
+      <!-- Decorative rug pattern SVG placeholder -->
+      <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+        <rect width="300" height="400" fill="#1A1040"/>
+        <!-- border -->
+        <rect x="10" y="10" width="280" height="380" fill="none" stroke="#C4973A" stroke-width="3"/>
+        <rect x="18" y="18" width="264" height="364" fill="none" stroke="#7C1D2E" stroke-width="1.5"/>
+        <rect x="24" y="24" width="252" height="352" fill="none" stroke="#C4973A" stroke-width="0.5" opacity="0.5"/>
+
+        <!-- Main medallion at center -->
+        <ellipse cx="150" cy="200" rx="65" ry="85" fill="none" stroke="#C4973A" stroke-width="2"/>
+        <ellipse cx="150" cy="200" rx="50" ry="65" fill="#2A1040" stroke="#7C1D2E" stroke-width="1.5"/>
+
+        <!-- petal ring -->
+        <ellipse cx="150" cy="140" rx="9" ry="20" fill="#C4973A" opacity="0.7"/>
+        <ellipse cx="150" cy="140" rx="9" ry="20" fill="#C4973A" opacity="0.7" transform="rotate(45 150 200)"/>
+        <ellipse cx="150" cy="140" rx="9" ry="20" fill="#C4973A" opacity="0.7" transform="rotate(90 150 200)"/>
+        <ellipse cx="150" cy="140" rx="9" ry="20" fill="#C4973A" opacity="0.7" transform="rotate(135 150 200)"/>
+        <ellipse cx="150" cy="140" rx="9" ry="20" fill="#C4973A" opacity="0.7" transform="rotate(180 150 200)"/>
+        <ellipse cx="150" cy="140" rx="9" ry="20" fill="#C4973A" opacity="0.7" transform="rotate(225 150 200)"/>
+        <ellipse cx="150" cy="140" rx="9" ry="20" fill="#C4973A" opacity="0.7" transform="rotate(270 150 200)"/>
+        <ellipse cx="150" cy="140" rx="9" ry="20" fill="#C4973A" opacity="0.7" transform="rotate(315 150 200)"/>
+
+        <circle cx="150" cy="200" r="22" fill="#7C1D2E"/>
+        <circle cx="150" cy="200" r="12" fill="#C4973A"/>
+        <circle cx="150" cy="200" r="5" fill="#F6EDD8"/>
+
+        <!-- corner ornaments -->
+        <polygon points="50,80 65,60 80,80 65,100" fill="#7C1D2E" opacity="0.7"/>
+        <polygon points="220,80 235,60 250,80 235,100" fill="#7C1D2E" opacity="0.7"/>
+        <polygon points="50,320 65,300 80,320 65,340" fill="#7C1D2E" opacity="0.7"/>
+        <polygon points="220,320 235,300 250,320 235,340" fill="#7C1D2E" opacity="0.7"/>
+
+        <!-- scrollwork borders -->
+        <path d="M 30 60 Q 50 50 70 60 Q 90 70 110 60 Q 130 50 150 60 Q 170 70 190 60 Q 210 50 230 60 Q 250 70 270 60" fill="none" stroke="#C4973A" stroke-width="1" opacity="0.5"/>
+        <path d="M 30 340 Q 50 350 70 340 Q 90 330 110 340 Q 130 350 150 340 Q 170 330 190 340 Q 210 350 230 340 Q 250 330 270 340" fill="none" stroke="#C4973A" stroke-width="1" opacity="0.5"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- COLLECTIONS -->
+<section class="section-collections" id="collections">
+  <div class="section-header">
+    <p class="section-label" style="text-align:center; margin-bottom:0.5rem;">Curated Collections</p>
+    <h2>Find Your Rug</h2>
+    <p>Each piece is one of a kind — explore by tradition</p>
+  </div>
+
+  <div class="ornamental-divider" style="margin-bottom:3rem;"><div class="gem"></div><div class="gem" style="background:var(--burgundy);"></div><div class="gem"></div></div>
+
+  <!-- ── BEST SELLERS ── -->
+  <div class="category-block" id="cat-bestsellers">
+    <div class="category-heading">
+      <div class="category-heading-line"></div>
+      <span class="category-heading-label" style="color:var(--gold-light);border-color:rgba(224,184,74,0.5);background:rgba(224,184,74,0.08);">★ Best Sellers</span>
+      <div class="category-heading-line"></div>
+    </div>
+    <div class="collections-grid">
+
+      <!-- Best Seller 1: Tabriz (reuse Persian SVG) -->
+      <div class="collection-card">
+        <div class="collection-card-bg">
+          <svg viewBox="0 0 400 533" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="533" fill="#1A0A2E"/>
+            <rect x="12" y="12" width="376" height="509" fill="none" stroke="#C4973A" stroke-width="3"/>
+            <rect x="22" y="22" width="356" height="489" fill="none" stroke="#7C1D2E" stroke-width="1.5"/>
+            <g opacity="0.6">
+              <ellipse cx="80" cy="100" rx="20" ry="35" fill="#7C1D2E" transform="rotate(-20 80 100)"/>
+              <ellipse cx="80" cy="100" rx="10" ry="18" fill="#C4973A" transform="rotate(-20 80 100)"/>
+              <ellipse cx="240" cy="100" rx="20" ry="35" fill="#7C1D2E" transform="rotate(-25 240 100)"/>
+              <ellipse cx="240" cy="100" rx="10" ry="18" fill="#C4973A" transform="rotate(-25 240 100)"/>
+              <ellipse cx="160" cy="220" rx="20" ry="35" fill="#7C1D2E" transform="rotate(15 160 220)"/>
+              <ellipse cx="160" cy="220" rx="10" ry="18" fill="#C4973A" transform="rotate(15 160 220)"/>
+              <ellipse cx="320" cy="220" rx="20" ry="35" fill="#7C1D2E" transform="rotate(10 320 220)"/>
+              <ellipse cx="320" cy="220" rx="10" ry="18" fill="#C4973A" transform="rotate(10 320 220)"/>
+              <ellipse cx="80" cy="340" rx="20" ry="35" fill="#7C1D2E" transform="rotate(20 80 340)"/>
+              <ellipse cx="80" cy="340" rx="10" ry="18" fill="#C4973A" transform="rotate(20 80 340)"/>
+              <ellipse cx="280" cy="420" rx="20" ry="35" fill="#7C1D2E" transform="rotate(-10 280 420)"/>
+              <ellipse cx="280" cy="420" rx="10" ry="18" fill="#C4973A" transform="rotate(-10 280 420)"/>
+            </g>
+            <circle cx="200" cy="266" r="60" fill="none" stroke="#C4973A" stroke-width="2" opacity="0.8"/>
+            <circle cx="200" cy="266" r="40" fill="#1A0A2E" stroke="#7C1D2E" stroke-width="1.5"/>
+            <circle cx="200" cy="266" r="20" fill="#7C1D2E" opacity="0.8"/>
+            <circle cx="200" cy="266" r="8" fill="#C4973A"/>
+          </svg>
+        </div>
+        <div class="collection-card-overlay"></div>
+        <div class="collection-card-content">
+          <span class="collection-card-tag">Persian</span>
+          <h3>Tabriz Masterworks</h3>
+          <p>Dense floral fields and central medallions in silk and wool.</p>
+          <div class="card-price">$9.99</div>
+          <button class="card-atc" onclick="addToCart(1)">+ Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Best Seller 2: Oushak (reuse Turkish SVG) -->
+      <div class="collection-card">
+        <div class="collection-card-bg">
+          <svg viewBox="0 0 400 533" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="533" fill="#2A0E18"/>
+            <rect x="12" y="12" width="376" height="509" fill="none" stroke="#C4973A" stroke-width="3"/>
+            <rect x="22" y="22" width="356" height="489" fill="none" stroke="#A0522D" stroke-width="1.5"/>
+            <g opacity="0.65">
+              <rect x="60" y="60" width="60" height="60" fill="none" stroke="#C4973A" stroke-width="1.5" transform="rotate(45 90 90)"/>
+              <rect x="200" y="60" width="60" height="60" fill="none" stroke="#C4973A" stroke-width="1.5" transform="rotate(45 230 90)"/>
+              <rect x="60" y="200" width="60" height="60" fill="none" stroke="#C4973A" stroke-width="1.5" transform="rotate(45 90 230)"/>
+              <rect x="200" y="200" width="60" height="60" fill="none" stroke="#C4973A" stroke-width="1.5" transform="rotate(45 230 230)"/>
+              <rect x="60" y="360" width="60" height="60" fill="none" stroke="#C4973A" stroke-width="1.5" transform="rotate(45 90 390)"/>
+              <rect x="200" y="360" width="60" height="60" fill="none" stroke="#C4973A" stroke-width="1.5" transform="rotate(45 230 390)"/>
+              <polygon points="130,90 200,130 130,170 60,130" fill="#A0522D" opacity="0.5"/>
+              <polygon points="270,90 340,130 270,170 200,130" fill="#A0522D" opacity="0.5"/>
+              <polygon points="130,230 200,270 130,310 60,270" fill="#A0522D" opacity="0.5"/>
+              <polygon points="270,230 340,270 270,310 200,270" fill="#A0522D" opacity="0.5"/>
+            </g>
+            <polygon points="200,196 215,240 200,284 185,240" fill="#C4973A" opacity="0.8"/>
+            <polygon points="200,196 215,240 200,284 185,240" fill="#C4973A" opacity="0.8" transform="rotate(60 200 240)"/>
+            <polygon points="200,196 215,240 200,284 185,240" fill="#C4973A" opacity="0.8" transform="rotate(120 200 240)"/>
+            <circle cx="200" cy="240" r="20" fill="#2A0E18"/>
+            <circle cx="200" cy="240" r="12" fill="#C4973A" opacity="0.9"/>
+          </svg>
+        </div>
+        <div class="collection-card-overlay"></div>
+        <div class="collection-card-content">
+          <span class="collection-card-tag">Turkish</span>
+          <h3>Oushak &amp; Anatolia</h3>
+          <p>Bold geometric medallions from Turkey's ancient weaving heartland.</p>
+          <div class="card-price">$9.99</div>
+          <button class="card-atc" onclick="addToCart(2)">+ Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Best Seller 3: Template -->
+      <div class="collection-card">
+        <div class="collection-card-bg"><svg viewBox="0 0 400 533" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="533" fill="#141414"/><rect x="12" y="12" width="376" height="509" fill="none" stroke="rgba(196,151,58,0.3)" stroke-width="2" stroke-dasharray="6 4"/><line x1="40" y1="40" x2="360" y2="493" stroke="rgba(196,151,58,0.07)" stroke-width="1"/><line x1="360" y1="40" x2="40" y2="493" stroke="rgba(196,151,58,0.07)" stroke-width="1"/><circle cx="200" cy="266" r="60" fill="none" stroke="rgba(196,151,58,0.2)" stroke-width="1.5" stroke-dasharray="4 4"/><text x="200" y="260" text-anchor="middle" fill="rgba(196,151,58,0.3)" font-family="serif" font-size="12" letter-spacing="2">ADD IMAGE</text></svg></div>
+        <div class="collection-card-overlay" style="background:linear-gradient(to top,rgba(18,17,26,0.85) 0%,rgba(18,17,26,0.1) 60%,transparent 100%);"></div>
+        <div class="collection-card-content">
+          <span class="collection-card-tag" style="color:rgba(196,151,58,0.45);border-color:rgba(196,151,58,0.2);">Category</span>
+          <h3 style="color:rgba(246,237,216,0.35);">Collection Name</h3>
+          <p style="color:rgba(246,237,216,0.25);">Add a short description here.</p>
+          <div class="card-price">$9.99</div>
+          <button class="card-atc" onclick="addToCart(10)">+ Add to Cart</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── PERSIAN RUGS ── -->
+  <div class="category-block" id="cat-persian">
+    <div class="category-heading">
+      <div class="category-heading-line"></div>
+      <span class="category-heading-label">Persian Rugs</span>
+      <div class="category-heading-line"></div>
+    </div>
+    <div class="collections-grid">
+
+      <!-- Persian 1: Tabriz -->
+      <div class="collection-card">
+        <div class="collection-card-bg">
+          <svg viewBox="0 0 400 533" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="533" fill="#1A0A2E"/>
+            <rect x="12" y="12" width="376" height="509" fill="none" stroke="#C4973A" stroke-width="3"/>
+            <rect x="22" y="22" width="356" height="489" fill="none" stroke="#7C1D2E" stroke-width="1.5"/>
+            <g opacity="0.6">
+              <ellipse cx="80" cy="100" rx="20" ry="35" fill="#7C1D2E" transform="rotate(-20 80 100)"/>
+              <ellipse cx="80" cy="100" rx="10" ry="18" fill="#C4973A" transform="rotate(-20 80 100)"/>
+              <ellipse cx="240" cy="100" rx="20" ry="35" fill="#7C1D2E" transform="rotate(-25 240 100)"/>
+              <ellipse cx="240" cy="100" rx="10" ry="18" fill="#C4973A" transform="rotate(-25 240 100)"/>
+              <ellipse cx="160" cy="220" rx="20" ry="35" fill="#7C1D2E" transform="rotate(15 160 220)"/>
+              <ellipse cx="160" cy="220" rx="10" ry="18" fill="#C4973A" transform="rotate(15 160 220)"/>
+              <ellipse cx="320" cy="220" rx="20" ry="35" fill="#7C1D2E" transform="rotate(10 320 220)"/>
+              <ellipse cx="320" cy="220" rx="10" ry="18" fill="#C4973A" transform="rotate(10 320 220)"/>
+              <ellipse cx="80" cy="340" rx="20" ry="35" fill="#7C1D2E" transform="rotate(20 80 340)"/>
+              <ellipse cx="80" cy="340" rx="10" ry="18" fill="#C4973A" transform="rotate(20 80 340)"/>
+              <ellipse cx="280" cy="420" rx="20" ry="35" fill="#7C1D2E" transform="rotate(-10 280 420)"/>
+              <ellipse cx="280" cy="420" rx="10" ry="18" fill="#C4973A" transform="rotate(-10 280 420)"/>
+            </g>
+            <circle cx="200" cy="266" r="60" fill="none" stroke="#C4973A" stroke-width="2" opacity="0.8"/>
+            <circle cx="200" cy="266" r="40" fill="#1A0A2E" stroke="#7C1D2E" stroke-width="1.5"/>
+            <circle cx="200" cy="266" r="20" fill="#7C1D2E" opacity="0.8"/>
+            <circle cx="200" cy="266" r="8" fill="#C4973A"/>
+          </svg>
+        </div>
+        <div class="collection-card-overlay"></div>
+        <div class="collection-card-content">
+          <span class="collection-card-tag">Persian</span>
+          <h3>Tabriz Masterworks</h3>
+          <p>Dense floral fields and central medallions in silk and wool.</p>
+          <div class="card-price">$9.99</div>
+          <button class="card-atc" onclick="addToCart(1)">+ Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Persian 2: Template -->
+      <div class="collection-card">
+        <div class="collection-card-bg"><svg viewBox="0 0 400 533" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="533" fill="#141414"/><rect x="12" y="12" width="376" height="509" fill="none" stroke="rgba(196,151,58,0.3)" stroke-width="2" stroke-dasharray="6 4"/><line x1="40" y1="40" x2="360" y2="493" stroke="rgba(196,151,58,0.07)" stroke-width="1"/><line x1="360" y1="40" x2="40" y2="493" stroke="rgba(196,151,58,0.07)" stroke-width="1"/><circle cx="200" cy="266" r="60" fill="none" stroke="rgba(196,151,58,0.2)" stroke-width="1.5" stroke-dasharray="4 4"/><text x="200" y="260" text-anchor="middle" fill="rgba(196,151,58,0.3)" font-family="serif" font-size="12" letter-spacing="2">ADD IMAGE</text></svg></div>
+        <div class="collection-card-overlay" style="background:linear-gradient(to top,rgba(18,17,26,0.85) 0%,rgba(18,17,26,0.1) 60%,transparent 100%);"></div>
+        <div class="collection-card-content">
+          <span class="collection-card-tag" style="color:rgba(196,151,58,0.45);border-color:rgba(196,151,58,0.2);">Persian</span>
+          <h3 style="color:rgba(246,237,216,0.35);">Collection Name</h3>
+          <p style="color:rgba(246,237,216,0.25);">Add a short description here.</p>
+          <div class="card-price">$9.99</div>
+          <button class="card-atc" onclick="addToCart(3)">+ Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Persian 3: Template -->
+      <div class="collection-card">
+        <div class="collection-card-bg"><svg viewBox="0 0 400 533" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="533" fill="#141414"/><rect x="12" y="12" width="376" height="509" fill="none" stroke="rgba(196,151,58,0.3)" stroke-width="2" stroke-dasharray="6 4"/><line x1="40" y1="40" x2="360" y2="493" stroke="rgba(196,151,58,0.07)" stroke-width="1"/><line x1="360" y1="40" x2="40" y2="493" stroke="rgba(196,151,58,0.07)" stroke-width="1"/><circle cx="200" cy="266" r="60" fill="none" stroke="rgba(196,151,58,0.2)" stroke-width="1.5" stroke-dasharray="4 4"/><text x="200" y="260" text-anchor="middle" fill="rgba(196,151,58,0.3)" font-family="serif" font-size="12" letter-spacing="2">ADD IMAGE</text></svg></div>
+        <div class="collection-card-overlay" style="background:linear-gradient(to top,rgba(18,17,26,0.85) 0%,rgba(18,17,26,0.1) 60%,transparent 100%);"></div>
+        <div class="collection-card-content">
+          <span class="collection-card-tag" style="color:rgba(196,151,58,0.45);border-color:rgba(196,151,58,0.2);">Persian</span>
+          <h3 style="color:rgba(246,237,216,0.35);">Collection Name</h3>
+          <p style="color:rgba(246,237,216,0.25);">Add a short description here.</p>
+          <div class="card-price">$9.99</div>
+          <button class="card-atc" onclick="addToCart(4)">+ Add to Cart</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── TURKISH RUGS ── -->
+  <div class="category-block" id="cat-turkish">
+    <div class="category-heading">
+      <div class="category-heading-line"></div>
+      <span class="category-heading-label">Turkish Rugs</span>
+      <div class="category-heading-line"></div>
+    </div>
+    <div class="collections-grid">
+
+      <!-- Turkish 1: Oushak -->
+      <div class="collection-card">
+        <div class="collection-card-bg">
+          <svg viewBox="0 0 400 533" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="533" fill="#2A0E18"/>
+            <rect x="12" y="12" width="376" height="509" fill="none" stroke="#C4973A" stroke-width="3"/>
+            <rect x="22" y="22" width="356" height="489" fill="none" stroke="#A0522D" stroke-width="1.5"/>
+            <g opacity="0.65">
+              <rect x="60" y="60" width="60" height="60" fill="none" stroke="#C4973A" stroke-width="1.5" transform="rotate(45 90 90)"/>
+              <rect x="200" y="60" width="60" height="60" fill="none" stroke="#C4973A" stroke-width="1.5" transform="rotate(45 230 90)"/>
+              <rect x="60" y="200" width="60" height="60" fill="none" stroke="#C4973A" stroke-width="1.5" transform="rotate(45 90 230)"/>
+              <rect x="200" y="200" width="60" height="60" fill="none" stroke="#C4973A" stroke-width="1.5" transform="rotate(45 230 230)"/>
+              <rect x="60" y="360" width="60" height="60" fill="none" stroke="#C4973A" stroke-width="1.5" transform="rotate(45 90 390)"/>
+              <rect x="200" y="360" width="60" height="60" fill="none" stroke="#C4973A" stroke-width="1.5" transform="rotate(45 230 390)"/>
+              <polygon points="130,90 200,130 130,170 60,130" fill="#A0522D" opacity="0.5"/>
+              <polygon points="270,90 340,130 270,170 200,130" fill="#A0522D" opacity="0.5"/>
+              <polygon points="130,230 200,270 130,310 60,270" fill="#A0522D" opacity="0.5"/>
+              <polygon points="270,230 340,270 270,310 200,270" fill="#A0522D" opacity="0.5"/>
+            </g>
+            <polygon points="200,196 215,240 200,284 185,240" fill="#C4973A" opacity="0.8"/>
+            <polygon points="200,196 215,240 200,284 185,240" fill="#C4973A" opacity="0.8" transform="rotate(60 200 240)"/>
+            <polygon points="200,196 215,240 200,284 185,240" fill="#C4973A" opacity="0.8" transform="rotate(120 200 240)"/>
+            <circle cx="200" cy="240" r="20" fill="#2A0E18"/>
+            <circle cx="200" cy="240" r="12" fill="#C4973A" opacity="0.9"/>
+          </svg>
+        </div>
+        <div class="collection-card-overlay"></div>
+        <div class="collection-card-content">
+          <span class="collection-card-tag">Turkish</span>
+          <h3>Oushak &amp; Anatolia</h3>
+          <p>Bold geometric medallions from Turkey's ancient weaving heartland.</p>
+          <div class="card-price">$9.99</div>
+          <button class="card-atc" onclick="addToCart(2)">+ Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Turkish 2: Template -->
+      <div class="collection-card">
+        <div class="collection-card-bg"><svg viewBox="0 0 400 533" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="533" fill="#141414"/><rect x="12" y="12" width="376" height="509" fill="none" stroke="rgba(196,151,58,0.3)" stroke-width="2" stroke-dasharray="6 4"/><line x1="40" y1="40" x2="360" y2="493" stroke="rgba(196,151,58,0.07)" stroke-width="1"/><line x1="360" y1="40" x2="40" y2="493" stroke="rgba(196,151,58,0.07)" stroke-width="1"/><circle cx="200" cy="266" r="60" fill="none" stroke="rgba(196,151,58,0.2)" stroke-width="1.5" stroke-dasharray="4 4"/><text x="200" y="260" text-anchor="middle" fill="rgba(196,151,58,0.3)" font-family="serif" font-size="12" letter-spacing="2">ADD IMAGE</text></svg></div>
+        <div class="collection-card-overlay" style="background:linear-gradient(to top,rgba(18,17,26,0.85) 0%,rgba(18,17,26,0.1) 60%,transparent 100%);"></div>
+        <div class="collection-card-content">
+          <span class="collection-card-tag" style="color:rgba(196,151,58,0.45);border-color:rgba(196,151,58,0.2);">Turkish</span>
+          <h3 style="color:rgba(246,237,216,0.35);">Collection Name</h3>
+          <p style="color:rgba(246,237,216,0.25);">Add a short description here.</p>
+          <div class="card-price">$9.99</div>
+          <button class="card-atc" onclick="addToCart(5)">+ Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Turkish 3: Template -->
+      <div class="collection-card">
+        <div class="collection-card-bg"><svg viewBox="0 0 400 533" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="533" fill="#141414"/><rect x="12" y="12" width="376" height="509" fill="none" stroke="rgba(196,151,58,0.3)" stroke-width="2" stroke-dasharray="6 4"/><line x1="40" y1="40" x2="360" y2="493" stroke="rgba(196,151,58,0.07)" stroke-width="1"/><line x1="360" y1="40" x2="40" y2="493" stroke="rgba(196,151,58,0.07)" stroke-width="1"/><circle cx="200" cy="266" r="60" fill="none" stroke="rgba(196,151,58,0.2)" stroke-width="1.5" stroke-dasharray="4 4"/><text x="200" y="260" text-anchor="middle" fill="rgba(196,151,58,0.3)" font-family="serif" font-size="12" letter-spacing="2">ADD IMAGE</text></svg></div>
+        <div class="collection-card-overlay" style="background:linear-gradient(to top,rgba(18,17,26,0.85) 0%,rgba(18,17,26,0.1) 60%,transparent 100%);"></div>
+        <div class="collection-card-content">
+          <span class="collection-card-tag" style="color:rgba(196,151,58,0.45);border-color:rgba(196,151,58,0.2);">Turkish</span>
+          <h3 style="color:rgba(246,237,216,0.35);">Collection Name</h3>
+          <p style="color:rgba(246,237,216,0.25);">Add a short description here.</p>
+          <div class="card-price">$9.99</div>
+          <button class="card-atc" onclick="addToCart(6)">+ Add to Cart</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── OTHER ── -->
+  <div class="category-block" id="cat-other">
+    <div class="category-heading">
+      <div class="category-heading-line"></div>
+      <span class="category-heading-label">Other</span>
+      <div class="category-heading-line"></div>
+    </div>
+    <div class="collections-grid">
+
+      <!-- Other 1: Template -->
+      <div class="collection-card">
+        <div class="collection-card-bg"><svg viewBox="0 0 400 533" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="533" fill="#141414"/><rect x="12" y="12" width="376" height="509" fill="none" stroke="rgba(196,151,58,0.3)" stroke-width="2" stroke-dasharray="6 4"/><line x1="40" y1="40" x2="360" y2="493" stroke="rgba(196,151,58,0.07)" stroke-width="1"/><line x1="360" y1="40" x2="40" y2="493" stroke="rgba(196,151,58,0.07)" stroke-width="1"/><circle cx="200" cy="266" r="60" fill="none" stroke="rgba(196,151,58,0.2)" stroke-width="1.5" stroke-dasharray="4 4"/><text x="200" y="260" text-anchor="middle" fill="rgba(196,151,58,0.3)" font-family="serif" font-size="12" letter-spacing="2">ADD IMAGE</text></svg></div>
+        <div class="collection-card-overlay" style="background:linear-gradient(to top,rgba(18,17,26,0.85) 0%,rgba(18,17,26,0.1) 60%,transparent 100%);"></div>
+        <div class="collection-card-content">
+          <span class="collection-card-tag" style="color:rgba(196,151,58,0.45);border-color:rgba(196,151,58,0.2);">Other</span>
+          <h3 style="color:rgba(246,237,216,0.35);">Collection Name</h3>
+          <p style="color:rgba(246,237,216,0.25);">Add a short description here.</p>
+          <div class="card-price">$9.99</div>
+          <button class="card-atc" onclick="addToCart(7)">+ Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Other 2: Template -->
+      <div class="collection-card">
+        <div class="collection-card-bg"><svg viewBox="0 0 400 533" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="533" fill="#141414"/><rect x="12" y="12" width="376" height="509" fill="none" stroke="rgba(196,151,58,0.3)" stroke-width="2" stroke-dasharray="6 4"/><line x1="40" y1="40" x2="360" y2="493" stroke="rgba(196,151,58,0.07)" stroke-width="1"/><line x1="360" y1="40" x2="40" y2="493" stroke="rgba(196,151,58,0.07)" stroke-width="1"/><circle cx="200" cy="266" r="60" fill="none" stroke="rgba(196,151,58,0.2)" stroke-width="1.5" stroke-dasharray="4 4"/><text x="200" y="260" text-anchor="middle" fill="rgba(196,151,58,0.3)" font-family="serif" font-size="12" letter-spacing="2">ADD IMAGE</text></svg></div>
+        <div class="collection-card-overlay" style="background:linear-gradient(to top,rgba(18,17,26,0.85) 0%,rgba(18,17,26,0.1) 60%,transparent 100%);"></div>
+        <div class="collection-card-content">
+          <span class="collection-card-tag" style="color:rgba(196,151,58,0.45);border-color:rgba(196,151,58,0.2);">Other</span>
+          <h3 style="color:rgba(246,237,216,0.35);">Collection Name</h3>
+          <p style="color:rgba(246,237,216,0.25);">Add a short description here.</p>
+          <div class="card-price">$9.99</div>
+          <button class="card-atc" onclick="addToCart(8)">+ Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Other 3: Template -->
+      <div class="collection-card">
+        <div class="collection-card-bg"><svg viewBox="0 0 400 533" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="533" fill="#141414"/><rect x="12" y="12" width="376" height="509" fill="none" stroke="rgba(196,151,58,0.3)" stroke-width="2" stroke-dasharray="6 4"/><line x1="40" y1="40" x2="360" y2="493" stroke="rgba(196,151,58,0.07)" stroke-width="1"/><line x1="360" y1="40" x2="40" y2="493" stroke="rgba(196,151,58,0.07)" stroke-width="1"/><circle cx="200" cy="266" r="60" fill="none" stroke="rgba(196,151,58,0.2)" stroke-width="1.5" stroke-dasharray="4 4"/><text x="200" y="260" text-anchor="middle" fill="rgba(196,151,58,0.3)" font-family="serif" font-size="12" letter-spacing="2">ADD IMAGE</text></svg></div>
+        <div class="collection-card-overlay" style="background:linear-gradient(to top,rgba(18,17,26,0.85) 0%,rgba(18,17,26,0.1) 60%,transparent 100%);"></div>
+        <div class="collection-card-content">
+          <span class="collection-card-tag" style="color:rgba(196,151,58,0.45);border-color:rgba(196,151,58,0.2);">Other</span>
+          <h3 style="color:rgba(246,237,216,0.35);">Collection Name</h3>
+          <p style="color:rgba(246,237,216,0.25);">Add a short description here.</p>
+          <div class="card-price">$9.99</div>
+          <button class="card-atc" onclick="addToCart(9)">+ Add to Cart</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+<!-- WHY US -->
+<section class="section-why" id="why">
+  <p class="section-label" style="text-align:center; font-size:0.6rem; letter-spacing:0.4em; text-transform:uppercase; color:var(--burgundy); margin-bottom:0.75rem;">Why Concord Rugs</p>
+  <h2>Chosen by collectors and homes alike</h2>
+  <div class="why-grid" style="grid-template-columns: repeat(3, 1fr);">
+    <div class="why-item">
+      <div class="why-icon" style="border-color: var(--burgundy);">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7C1D2E" stroke-width="1.5">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <h3></h3>
+      <p></p>
+    </div>
+    <div class="why-item">
+      <div class="why-icon" style="border-color: var(--burgundy);">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7C1D2E" stroke-width="1.5">
+          <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+        </svg>
+      </div>
+      <h3></h3>
+      <p></p>
+    </div>
+    <div class="why-item">
+      <div class="why-icon" style="border-color: var(--burgundy);">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7C1D2E" stroke-width="1.5">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+      </div>
+      <h3></h3>
+      <p></p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section-process" id="process">
+  <div class="section-header">
+    <p class="section-label" style="text-align:center; margin-bottom:0.5rem;">How It Works</p>
+    <h2>From loom to living room</h2>
+  </div>
+
+  <div class="process-steps" style="grid-template-columns: repeat(3, 1fr);">
+    <div class="process-step">
+      <div class="step-number">I</div>
+      <h3>Browse or Visit</h3>
+      <p>Explore our inventory online or come see the rugs in person — touch the pile, see the colours in real light.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-number">II</div>
+      <h3>Expert Consultation</h3>
+      <p>Our team walks you through origin, age, knot count, dye history, and how each piece will age in your space.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-number">III</div>
+      <h3>Yours, Forever</h3>
+      <p>Once you've chosen, we handle delivery and provide care guidance so your rug lasts for generations.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section-contact" id="contact">
+  <div class="contact-info">
+    <p class="section-label">Get in Touch</p>
+    <h2>We'd love to help you find the right rug</h2>
+    <p>Whether you're furnishing a new home, seeking a collector's piece, or looking for rug restoration advice — reach out. Every enquiry is answered personally.</p>
+
+    <div class="contact-detail">
+      <div class="contact-detail-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C4973A" stroke-width="1.5">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+        </svg>
+      </div>
+      <div class="contact-detail-text">
+        <span class="contact-detail-label">Location</span>
+        Concord, Ontario · Greater Toronto Area, Canada
+      </div>
+    </div>
+
+    <div class="contact-detail">
+      <div class="contact-detail-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C4973A" stroke-width="1.5">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.28h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l.77-.77a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+      </div>
+      <div class="contact-detail-text">
+        <span class="contact-detail-label">Phone</span>
+        Available upon request
+      </div>
+    </div>
+
+    <div class="contact-detail">
+      <div class="contact-detail-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C4973A" stroke-width="1.5">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+        </svg>
+      </div>
+      <div class="contact-detail-text">
+        <span class="contact-detail-label">Email</span>
+        concordrugsinc.ca
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-form">
+    <div class="form-row">
+      <input type="text" placeholder="First Name">
+      <input type="text" placeholder="Last Name">
+    </div>
+    <input type="email" placeholder="Email Address">
+    <select>
+      <option value="" disabled selected>I'm interested in…</option>
+      <option>Persian Rugs</option>
+      <option>Turkish Rugs</option>
+      <option>Silk Collection</option>
+      <option>Kilim & Flatweave</option>
+      <option>Antique & Vintage</option>
+      <option>Rug Appraisal</option>
+      <option>General Enquiry</option>
+    </select>
+    <textarea placeholder="Tell us about your space, style, or what you're looking for…"></textarea>
+    <label style="display:flex;align-items:center;gap:0.75rem;font-size:0.8rem;color:rgba(246,237,216,0.5);margin-bottom:1rem;cursor:pointer;">
+      <input type="checkbox" style="width:auto;margin:0;background:transparent;"> Sign up for new arrivals and events
+    </label>
+    <button class="btn-submit" type="button">Send Enquiry</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <h3>Concord Rugs</h3>
+      <p>"Woven with Tradition.<br>Sold with Integrity."</p>
+    </div>
+    <div class="footer-col">
+      <h4>Collections</h4>
+      <ul>
+        <li><a href="#collections">Persian Rugs</a></li>
+        <li><a href="#collections">Turkish Rugs</a></li>
+        <li><a href="#collections">Silk Collection</a></li>
+        <li><a href="#collections">Kilim & Flatweave</a></li>
+        <li><a href="#collections">Antique & Vintage</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#contact">Home Trial</a></li>
+        <li><a href="#contact">Rug Appraisal</a></li>
+        <li><a href="#contact">Cleaning & Care</a></li>
+        <li><a href="#contact">Custom Sourcing</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#heritage">Our Story</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Concord Rugs Inc. — All Rights Reserved</p>
+    <p>Concord, Ontario · Canada</p>
+  </div>
+</footer>
+
+<script>
+  // ── NAV SCROLL ──
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+    drawRug();
+    drawTurkishRug();
+  }, { passive: true });
+
+  // ── LEFT PERSIAN RUG CANVAS ──
+  const canvas = document.getElementById('rugCanvas');
+  const ctx = canvas.getContext('2d');
+
+  // ── RIGHT TURKISH RUG CANVAS ──
+  const canvasR = document.getElementById('rugCanvasRight');
+  const ctxR = canvasR.getContext('2d');
+
+  const RUG_W = 52;
+  const SCROLL_FULL = () => document.body.scrollHeight - window.innerHeight;
+
+  function resizeCanvas() {
+    canvas.width  = RUG_W;
+    canvas.height = window.innerHeight;
+    canvasR.width  = RUG_W;
+    canvasR.height = window.innerHeight;
+    drawRug();
+    drawTurkishRug();
+  }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  function easeInOut(t) {
+    return t < 0.5 ? 2*t*t : -1+(4-2*t)*t;
+  }
+
+  function drawTile(x, y, s) {
+    ctx.save();
+    ctx.translate(x + s/2, y + s/2);
+    ctx.rotate(Math.PI / 8);
+    ctx.beginPath();
+    ctx.ellipse(0, 0, s*0.28, s*0.42, 0, 0, Math.PI*2);
+    ctx.fillStyle = '#C4973A';
+    ctx.globalAlpha = 0.7;
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(0, 0, s*0.13, s*0.22, 0, 0, Math.PI*2);
+    ctx.fillStyle = '#9E2A3F';
+    ctx.globalAlpha = 0.85;
+    ctx.fill();
+    ctx.restore();
+    ctx.globalAlpha = 1;
+  }
+
+  function drawDiamond(x, y, r) {
+    ctx.beginPath();
+    ctx.moveTo(x, y-r); ctx.lineTo(x+r, y); ctx.lineTo(x, y+r); ctx.lineTo(x-r, y);
+    ctx.closePath();
+    ctx.fillStyle = '#C4973A';
+    ctx.globalAlpha = 0.75;
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+
+  function drawFlower(x, y, r) {
+    ctx.save();
+    ctx.translate(x, y);
+    for (let i = 0; i < 8; i++) {
+      ctx.save(); ctx.rotate((i * Math.PI) / 4);
+      ctx.beginPath(); ctx.ellipse(0, -r*0.6, r*0.2, r*0.45, 0, 0, Math.PI*2);
+      ctx.fillStyle = '#C4973A'; ctx.globalAlpha = 0.8; ctx.fill();
+      ctx.restore();
+    }
+    ctx.beginPath(); ctx.arc(0, 0, r*0.28, 0, Math.PI*2);
+    ctx.fillStyle = '#7C1D2E'; ctx.globalAlpha = 0.9; ctx.fill();
+    ctx.beginPath(); ctx.arc(0, 0, r*0.14, 0, Math.PI*2);
+    ctx.fillStyle = '#E0B84A'; ctx.globalAlpha = 1; ctx.fill();
+    ctx.restore(); ctx.globalAlpha = 1;
+  }
+
+  function drawRug() {
+    const H = canvas.height;
+    const W = RUG_W;
+    const raw = window.scrollY / Math.max(1, SCROLL_FULL());
+    const p   = easeInOut(Math.min(1, Math.max(0, raw)));
+    const unrolledH = Math.round(p * H);
+    const rollR = Math.round((1 - p) * (W / 2));
+    ctx.clearRect(0, 0, W, H);
+    if (unrolledH <= 0 && rollR <= 1) return;
+    if (unrolledH > 0) {
+      ctx.fillStyle = '#6B1220'; ctx.fillRect(0, rollR, W, unrolledH);
+      ctx.fillStyle = '#7C1D2E'; ctx.fillRect(4, rollR + 4, W - 8, Math.max(0, unrolledH - 8));
+      ctx.fillStyle = '#C4973A'; ctx.globalAlpha = 0.85;
+      ctx.fillRect(2, rollR, 5, unrolledH);
+      ctx.fillRect(W - 7, rollR, 5, unrolledH);
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = '#E0B84A'; ctx.lineWidth = 1; ctx.globalAlpha = 0.5;
+      ctx.beginPath(); ctx.moveTo(9, rollR + 4); ctx.lineTo(9, rollR + unrolledH - 4); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(W - 10, rollR + 4); ctx.lineTo(W - 10, rollR + unrolledH - 4); ctx.stroke();
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = '#C4973A'; ctx.lineWidth = 0.8; ctx.globalAlpha = 0.35;
+      for (let yy = rollR + 18; yy < rollR + unrolledH - 10; yy += 28) {
+        ctx.beginPath();
+        for (let xx = 10; xx <= W - 10; xx += 4) {
+          const wave = Math.sin((xx / W) * Math.PI * 2) * 2;
+          if (xx === 10) ctx.moveTo(xx, yy + wave); else ctx.lineTo(xx, yy + wave);
+        }
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      const tileSize = 26;
+      for (let yy = rollR + 14; yy < rollR + unrolledH - tileSize; yy += 36) {
+        drawTile(8, yy, tileSize);
+        if (yy + 18 < rollR + unrolledH - tileSize) drawTile(W/2 - tileSize/2, yy + 18, tileSize);
+      }
+      for (let yy = rollR + 50; yy < rollR + unrolledH - 20; yy += 80) drawFlower(W / 2, yy, 14);
+      for (let yy = rollR + 20; yy < rollR + unrolledH - 10; yy += 40) drawDiamond(W / 2, yy, 4);
+      if (unrolledH > 6) {
+        ctx.strokeStyle = '#C4973A'; ctx.lineWidth = 1; ctx.globalAlpha = 0.6;
+        for (let fx = 6; fx < W - 6; fx += 5) {
+          const flen = 6 + Math.sin(fx * 0.8) * 2;
+          ctx.beginPath(); ctx.moveTo(fx, rollR + unrolledH - 2); ctx.lineTo(fx, rollR + unrolledH + flen); ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      }
+      const grad = ctx.createLinearGradient(0, rollR + unrolledH - 18, 0, rollR + unrolledH + 10);
+      grad.addColorStop(0, 'rgba(0,0,0,0)'); grad.addColorStop(1, 'rgba(0,0,0,0.45)');
+      ctx.fillStyle = grad; ctx.fillRect(0, rollR + unrolledH - 18, W, 28);
+    }
+    if (rollR > 1) {
+      const cx = W / 2, cy = rollR;
+      const cylGrad = ctx.createLinearGradient(0, cy - rollR, W, cy + rollR);
+      cylGrad.addColorStop(0, 'rgba(80,10,20,0.9)'); cylGrad.addColorStop(0.3, '#9E2A3F');
+      cylGrad.addColorStop(0.55, '#C4973A'); cylGrad.addColorStop(0.75, '#7C1D2E');
+      cylGrad.addColorStop(1, 'rgba(40,5,10,0.95)');
+      ctx.beginPath(); ctx.ellipse(cx, cy, W/2 - 2, rollR, 0, 0, Math.PI*2);
+      ctx.fillStyle = cylGrad; ctx.fill();
+      const hlGrad = ctx.createLinearGradient(0, cy - rollR, 0, cy);
+      hlGrad.addColorStop(0, 'rgba(255,255,255,0.18)'); hlGrad.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.beginPath(); ctx.ellipse(cx, cy, W/2 - 2, rollR, 0, 0, Math.PI*2);
+      ctx.fillStyle = hlGrad; ctx.fill();
+      ctx.strokeStyle = '#C4973A'; ctx.lineWidth = 2; ctx.globalAlpha = 0.8;
+      ctx.beginPath(); ctx.ellipse(cx, cy, W/2 - 2, rollR * 0.18, 0, 0, Math.PI*2); ctx.stroke();
+      ctx.globalAlpha = 0.4;
+      ctx.beginPath(); ctx.ellipse(cx, cy, W/2 - 2, rollR * 0.35, 0, 0, Math.PI*2); ctx.stroke();
+      ctx.globalAlpha = 1;
+      if (rollR > 6) {
+        ctx.strokeStyle = '#E0B84A'; ctx.lineWidth = 0.7;
+        const numLines = Math.floor(rollR / 5);
+        for (let i = 1; i <= numLines; i++) {
+          const angle = (i / (numLines + 1)) * Math.PI;
+          const yOff = Math.cos(angle) * rollR, xOff = Math.sin(angle) * (W/2 - 2);
+          ctx.globalAlpha = 0.25 * Math.sin(angle);
+          ctx.beginPath(); ctx.moveTo(cx - xOff * 0.9, cy + yOff * 0.6); ctx.lineTo(cx + xOff * 0.9, cy + yOff * 0.6); ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      }
+      const sGrad = ctx.createRadialGradient(cx, cy + rollR, 0, cx, cy + rollR, W * 0.6);
+      sGrad.addColorStop(0, 'rgba(0,0,0,0.5)'); sGrad.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = sGrad; ctx.fillRect(0, cy + rollR - 6, W, 18);
+    }
+  }
+
+  // ── TURKISH RUG (right side) — terracotta & teal geometric pattern ──
+  function drawTurkishTile(c, x, y, s) {
+    // Geometric diamond — Turkish style
+    c.save();
+    c.translate(x + s/2, y + s/2);
+    c.beginPath();
+    c.moveTo(0, -s*0.42); c.lineTo(s*0.28, 0); c.lineTo(0, s*0.42); c.lineTo(-s*0.28, 0);
+    c.closePath();
+    c.fillStyle = '#A0522D'; c.globalAlpha = 0.65; c.fill();
+    c.beginPath();
+    c.moveTo(0, -s*0.22); c.lineTo(s*0.15, 0); c.lineTo(0, s*0.22); c.lineTo(-s*0.15, 0);
+    c.closePath();
+    c.fillStyle = '#C4973A'; c.globalAlpha = 0.8; c.fill();
+    c.restore(); c.globalAlpha = 1;
+  }
+
+  function drawTurkishStar(c, x, y, r) {
+    c.save(); c.translate(x, y);
+    // 8-pointed star via two overlapping squares
+    for (let rot = 0; rot < 2; rot++) {
+      c.save(); c.rotate(rot * Math.PI / 4);
+      c.beginPath();
+      c.moveTo(0, -r); c.lineTo(r*0.38, -r*0.38); c.lineTo(r, 0);
+      c.lineTo(r*0.38, r*0.38); c.lineTo(0, r); c.lineTo(-r*0.38, r*0.38);
+      c.lineTo(-r, 0); c.lineTo(-r*0.38, -r*0.38); c.closePath();
+      c.fillStyle = '#2A6B6B'; c.globalAlpha = 0.7; c.fill();
+      c.restore();
+    }
+    c.beginPath(); c.arc(0, 0, r*0.28, 0, Math.PI*2);
+    c.fillStyle = '#C4973A'; c.globalAlpha = 0.9; c.fill();
+    c.restore(); c.globalAlpha = 1;
+  }
+
+  function drawTurkishRug() {
+    const H = canvasR.height;
+    const W = RUG_W;
+    const raw = window.scrollY / Math.max(1, SCROLL_FULL());
+    const p   = easeInOut(Math.min(1, Math.max(0, raw)));
+    const unrolledH = Math.round(p * H);
+    const rollR = Math.round((1 - p) * (W / 2));
+    ctxR.clearRect(0, 0, W, H);
+    if (unrolledH <= 0 && rollR <= 1) return;
+
+    if (unrolledH > 0) {
+      // Base — terracotta
+      ctxR.fillStyle = '#5C2010'; ctxR.fillRect(0, rollR, W, unrolledH);
+      ctxR.fillStyle = '#7A2E18'; ctxR.fillRect(4, rollR + 4, W - 8, Math.max(0, unrolledH - 8));
+
+      // Border stripes — teal
+      ctxR.fillStyle = '#2A6B6B'; ctxR.globalAlpha = 0.85;
+      ctxR.fillRect(2, rollR, 5, unrolledH);
+      ctxR.fillRect(W - 7, rollR, 5, unrolledH);
+      ctxR.globalAlpha = 1;
+
+      // Inner border line
+      ctxR.strokeStyle = '#C4973A'; ctxR.lineWidth = 1; ctxR.globalAlpha = 0.5;
+      ctxR.beginPath(); ctxR.moveTo(9, rollR + 4); ctxR.lineTo(9, rollR + unrolledH - 4); ctxR.stroke();
+      ctxR.beginPath(); ctxR.moveTo(W - 10, rollR + 4); ctxR.lineTo(W - 10, rollR + unrolledH - 4); ctxR.stroke();
+      ctxR.globalAlpha = 1;
+
+      // Horizontal zigzag lines (Turkish geometric style)
+      ctxR.strokeStyle = '#A0522D'; ctxR.lineWidth = 0.8; ctxR.globalAlpha = 0.4;
+      for (let yy = rollR + 18; yy < rollR + unrolledH - 10; yy += 28) {
+        ctxR.beginPath();
+        for (let xx = 10; xx <= W - 10; xx += 6) {
+          const zz = ((Math.floor(xx / 6) % 2) === 0) ? yy - 2 : yy + 2;
+          if (xx === 10) ctxR.moveTo(xx, zz); else ctxR.lineTo(xx, zz);
+        }
+        ctxR.stroke();
+      }
+      ctxR.globalAlpha = 1;
+
+      // Diamond tiles
+      const tileSize = 24;
+      for (let yy = rollR + 14; yy < rollR + unrolledH - tileSize; yy += 36) {
+        drawTurkishTile(ctxR, 6, yy, tileSize);
+        if (yy + 18 < rollR + unrolledH - tileSize) drawTurkishTile(ctxR, W/2 - tileSize/2, yy + 18, tileSize);
+      }
+
+      // Star motifs
+      for (let yy = rollR + 50; yy < rollR + unrolledH - 20; yy += 80) drawTurkishStar(ctxR, W / 2, yy, 12);
+
+      // Fringe at leading edge
+      if (unrolledH > 6) {
+        ctxR.strokeStyle = '#A0522D'; ctxR.lineWidth = 1; ctxR.globalAlpha = 0.6;
+        for (let fx = 6; fx < W - 6; fx += 5) {
+          const flen = 6 + Math.sin(fx * 0.9) * 2;
+          ctxR.beginPath(); ctxR.moveTo(fx, rollR + unrolledH - 2); ctxR.lineTo(fx, rollR + unrolledH + flen); ctxR.stroke();
+        }
+        ctxR.globalAlpha = 1;
+      }
+
+      // Shadow at bottom of unrolled section
+      const grad = ctxR.createLinearGradient(0, rollR + unrolledH - 18, 0, rollR + unrolledH + 10);
+      grad.addColorStop(0, 'rgba(0,0,0,0)'); grad.addColorStop(1, 'rgba(0,0,0,0.45)');
+      ctxR.fillStyle = grad; ctxR.fillRect(0, rollR + unrolledH - 18, W, 28);
+    }
+
+    // Rolled cylinder — terracotta palette
+    if (rollR > 1) {
+      const cx = W / 2, cy = rollR;
+      const cylGrad = ctxR.createLinearGradient(0, cy - rollR, W, cy + rollR);
+      cylGrad.addColorStop(0,    'rgba(50,15,5,0.9)');
+      cylGrad.addColorStop(0.3,  '#7A2E18');
+      cylGrad.addColorStop(0.55, '#A0522D');
+      cylGrad.addColorStop(0.75, '#5C2010');
+      cylGrad.addColorStop(1,    'rgba(30,8,2,0.95)');
+      ctxR.beginPath(); ctxR.ellipse(cx, cy, W/2 - 2, rollR, 0, 0, Math.PI*2);
+      ctxR.fillStyle = cylGrad; ctxR.fill();
+
+      const hlGrad = ctxR.createLinearGradient(0, cy - rollR, 0, cy);
+      hlGrad.addColorStop(0, 'rgba(255,255,255,0.15)'); hlGrad.addColorStop(1, 'rgba(255,255,255,0)');
+      ctxR.beginPath(); ctxR.ellipse(cx, cy, W/2 - 2, rollR, 0, 0, Math.PI*2);
+      ctxR.fillStyle = hlGrad; ctxR.fill();
+
+      ctxR.strokeStyle = '#2A6B6B'; ctxR.lineWidth = 2; ctxR.globalAlpha = 0.8;
+      ctxR.beginPath(); ctxR.ellipse(cx, cy, W/2 - 2, rollR * 0.18, 0, 0, Math.PI*2); ctxR.stroke();
+      ctxR.globalAlpha = 0.4;
+      ctxR.beginPath(); ctxR.ellipse(cx, cy, W/2 - 2, rollR * 0.35, 0, 0, Math.PI*2); ctxR.stroke();
+      ctxR.globalAlpha = 1;
+
+      if (rollR > 6) {
+        ctxR.strokeStyle = '#C4973A'; ctxR.lineWidth = 0.7;
+        const numLines = Math.floor(rollR / 5);
+        for (let i = 1; i <= numLines; i++) {
+          const angle = (i / (numLines + 1)) * Math.PI;
+          const yOff = Math.cos(angle) * rollR, xOff = Math.sin(angle) * (W/2 - 2);
+          ctxR.globalAlpha = 0.25 * Math.sin(angle);
+          ctxR.beginPath(); ctxR.moveTo(cx - xOff * 0.9, cy + yOff * 0.6); ctxR.lineTo(cx + xOff * 0.9, cy + yOff * 0.6); ctxR.stroke();
+        }
+        ctxR.globalAlpha = 1;
+      }
+
+      const sGrad = ctxR.createRadialGradient(cx, cy + rollR, 0, cx, cy + rollR, W * 0.6);
+      sGrad.addColorStop(0, 'rgba(0,0,0,0.5)'); sGrad.addColorStop(1, 'rgba(0,0,0,0)');
+      ctxR.fillStyle = sGrad; ctxR.fillRect(0, cy + rollR - 6, W, 18);
+    }
+  }
+
+  drawRug();
+  drawTurkishRug();
+
+  // Smooth scroll for anchors
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+
+  // ── SCROLL-BASED NAV BUTTON HIGHLIGHTING ──
+  // Map each filter button's data-filter to the section id it corresponds to
+  const sectionMap = [
+    { filter: 'bestsellers', id: 'cat-bestsellers' },
+    { filter: 'persian',     id: 'cat-persian'     },
+    { filter: 'turkish',     id: 'cat-turkish'     },
+    { filter: 'other',       id: 'cat-other'       },
+    // 'all' (Products) and 'contact' don't have a unique section anchor, handled below
+  ];
+
+  function updateActiveNav() {
+    const scrollMid = window.scrollY + window.innerHeight * 0.4;
+    let matched = null;
+
+    for (const { filter, id } of sectionMap) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      const top = el.offsetTop;
+      const bot = top + el.offsetHeight;
+      if (scrollMid >= top && scrollMid < bot) {
+        matched = filter;
+        break;
+      }
+    }
+
+    // Check contact section separately
+    const contactEl = document.getElementById('contact');
+    if (contactEl) {
+      const top = contactEl.offsetTop;
+      const bot = top + contactEl.offsetHeight;
+      if (scrollMid >= top && scrollMid < bot) matched = 'contact';
+    }
+
+    document.querySelectorAll('.filter-btn[data-filter]').forEach(btn => {
+      const f = btn.dataset.filter;
+      const isContact = btn.classList.contains('contact');
+      if (matched === null) {
+        btn.classList.remove('active');
+      } else if (isContact && matched === 'contact') {
+        btn.classList.add('active');
+      } else if (!isContact && f === matched) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
+      }
+    });
+  }
+
+  // Keep click-to-select as well (instant feedback on click)
+  document.querySelectorAll('.filter-btn[data-filter]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  // Hook into the existing scroll listener (runs after rug draws)
+  window.addEventListener('scroll', updateActiveNav, { passive: true });
+  updateActiveNav();
+
+  // Contact form submit feedback
+  const submitBtn = document.querySelector('.btn-submit');
+  if (submitBtn) {
+    submitBtn.addEventListener('click', function() {
+      this.textContent = 'Enquiry Sent ✓';
+      this.style.background = 'var(--teal)';
+      this.style.color = 'var(--ivory)';
+      setTimeout(() => {
+        this.textContent = 'Send Enquiry';
+        this.style.background = '';
+        this.style.color = '';
+      }, 3000);
+    });
+  }
+
+  // ── CART ──────────────────────────────────────────────────────────
+  let cart = []; // { id, name, tag, price, qty }
+  let appliedDiscount = null; // { code, type:'pct'|'flat', value }
+
+  const DISCOUNT_CODES = {
+    'WELCOME10': { type: 'pct',  value: 10,  label: '10% off' },
+    'CONCORD15': { type: 'pct',  value: 15,  label: '15% off' },
+    'FLAT50':    { type: 'flat', value: 50,  label: '$50 off'  },
+    'SILK20':    { type: 'pct',  value: 20,  label: '20% off' },
+    'CONC':      { type: 'pct',  value: 20,  label: '20% off' },
+  };
+
+  // Sample products attached to collection cards via Add to Cart buttons
+  const PRODUCTS = [
+    { id: 1,  name: 'Tabriz Masterworks',   tag: 'Persian',       price: 9.99 },
+    { id: 2,  name: 'Oushak & Anatolia',    tag: 'Turkish',       price: 9.99 },
+    { id: 3,  name: 'Persian Collection',   tag: 'Persian',       price: 9.99 },
+    { id: 4,  name: 'Persian Collection',   tag: 'Persian',       price: 9.99 },
+    { id: 5,  name: 'Turkish Collection',   tag: 'Turkish',       price: 9.99 },
+    { id: 6,  name: 'Turkish Collection',   tag: 'Turkish',       price: 9.99 },
+    { id: 7,  name: 'Other Collection',     tag: 'Other',         price: 9.99 },
+    { id: 8,  name: 'Other Collection',     tag: 'Other',         price: 9.99 },
+    { id: 9,  name: 'Other Collection',     tag: 'Other',         price: 9.99 },
+    { id: 10, name: 'Best Seller',          tag: 'Best Sellers',  price: 9.99 },
+  ];
+
+  function openCart() {
+    document.getElementById('cartOverlay').classList.add('open');
+    document.getElementById('cartDrawer').classList.add('open');
+  }
+  function closeCart() {
+    document.getElementById('cartOverlay').classList.remove('open');
+    document.getElementById('cartDrawer').classList.remove('open');
+  }
+
+  // Toast helper
+  let toastTimer = null;
+  function showCartToast(name) {
+    const toast = document.getElementById('cartToast');
+    document.getElementById('cartToastMsg').textContent = `"${name}" added`;
+    if (toastTimer) clearTimeout(toastTimer);
+    toast.classList.add('show');
+    // Pulse the cart button
+    const cartBtn = document.getElementById('cartToggle');
+    cartBtn.classList.remove('pulse');
+    void cartBtn.offsetWidth; // reflow to restart animation
+    cartBtn.classList.add('pulse');
+    toastTimer = setTimeout(() => {
+      toast.classList.remove('show');
+      cartBtn.classList.remove('pulse');
+    }, 2200);
+  }
+
+  function addToCart(productId) {
+    const p = PRODUCTS.find(x => x.id === productId);
+    if (!p) return;
+    const existing = cart.find(x => x.id === productId);
+    if (existing) { existing.qty += 1; }
+    else { cart.push({ ...p, qty: 1 }); }
+    renderCart();
+    showCartToast(p.name);
+  }
+
+  function removeFromCart(id) {
+    cart = cart.filter(x => x.id !== id);
+    renderCart();
+  }
+
+  function updateQty(id, val) {
+    const n = parseInt(val);
+    if (isNaN(n) || n < 1) return;
+    const item = cart.find(x => x.id === id);
+    if (item) { item.qty = n; renderCart(); }
+  }
+
+  function changeQty(id, delta) {
+    const item = cart.find(x => x.id === id);
+    if (!item) return;
+    item.qty = Math.max(1, item.qty + delta);
+    renderCart();
+    // sync input field
+    const inp = document.querySelector(`.qty-input[data-id="${id}"]`);
+    if (inp) inp.value = item.qty;
+  }
+
+  function calcTotals() {
+    const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    let discount = 0;
+    if (appliedDiscount && subtotal > 0) {
+      if (appliedDiscount.type === 'pct') discount = subtotal * appliedDiscount.value / 100;
+      else discount = Math.min(appliedDiscount.value, subtotal);
+    }
+    const afterDiscount = subtotal - discount;
+    const tax = afterDiscount * 0.13;
+    const total = afterDiscount + tax;
+    return { subtotal, discount, tax, total };
+  }
+
+  function fmt(n) { return '$' + n.toLocaleString('en-CA', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+
+  function renderCart() {
+    const container = document.getElementById('cartItems');
+    const empty = document.getElementById('cartEmpty');
+    const totalsEl = document.getElementById('cartTotals');
+    const countEl = document.getElementById('cartCount');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+
+    const totalItems = cart.reduce((s, i) => s + i.qty, 0);
+    countEl.textContent = totalItems;
+    countEl.classList.toggle('hidden', totalItems === 0);
+
+    // remove old item rows
+    container.querySelectorAll('.cart-item').forEach(el => el.remove());
+
+    if (cart.length === 0) {
+      empty.style.display = '';
+      totalsEl.style.display = 'none';
+      checkoutBtn.disabled = true;
+      return;
+    }
+
+    empty.style.display = 'none';
+    totalsEl.style.display = '';
+    checkoutBtn.disabled = false;
+
+    cart.forEach(item => {
+      const row = document.createElement('div');
+      row.className = 'cart-item';
+      row.innerHTML = `
+        <div class="cart-item-thumb">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" fill="#2A2540"/>
+            <rect x="4" y="4" width="32" height="32" fill="none" stroke="#C4973A" stroke-width="1" opacity="0.5"/>
+            <circle cx="20" cy="20" r="8" fill="none" stroke="#C4973A" stroke-width="1" opacity="0.7"/>
+            <circle cx="20" cy="20" r="3" fill="#C4973A" opacity="0.8"/>
+          </svg>
+        </div>
+        <div class="cart-item-info">
+          <span class="item-tag">${item.tag}</span>
+          <h4>${item.name}</h4>
+          <div class="cart-item-qty">
+            <button class="qty-btn" onclick="changeQty(${item.id}, -1)">−</button>
+            <input class="qty-input" data-id="${item.id}" type="number" min="1" value="${item.qty}"
+              onchange="updateQty(${item.id}, this.value)"
+              onblur="updateQty(${item.id}, this.value)">
+            <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+          </div>
+        </div>
+        <div class="cart-item-right">
+          <span class="cart-item-price">${fmt(item.price * item.qty)}</span>
+          <button class="cart-item-remove" onclick="removeFromCart(${item.id})">Remove</button>
+        </div>
+      `;
+      container.appendChild(row);
+    });
+
+    const { subtotal, discount, tax, total } = calcTotals();
+    document.getElementById('subtotalVal').textContent = fmt(subtotal);
+    document.getElementById('totalVal').textContent = fmt(total);
+    const dRow = document.getElementById('discountRow');
+    if (appliedDiscount && discount > 0) {
+      dRow.style.display = '';
+      document.getElementById('discountLabel').textContent = appliedDiscount.label;
+      document.getElementById('discountVal').textContent = '−' + fmt(discount);
+    } else {
+      dRow.style.display = 'none';
+    }
+    document.getElementById('taxVal').textContent = fmt(tax);
+  }
+
+  function applyDiscount() {
+    const code = document.getElementById('discountInput').value.trim().toUpperCase();
+    const msg = document.getElementById('discountMsg');
+    if (!code) { msg.textContent = 'Please enter a code.'; msg.className = 'discount-msg error'; return; }
+    const found = DISCOUNT_CODES[code];
+    if (found) {
+      appliedDiscount = { code, ...found };
+      msg.textContent = `Code "${code}" applied — ${found.label}!`;
+      msg.className = 'discount-msg success';
+      renderCart();
+    } else {
+      appliedDiscount = null;
+      msg.textContent = `"${code}" is not a valid discount code.`;
+      msg.className = 'discount-msg error';
+      renderCart();
+    }
+  }
+
+  // Wire up Add to Cart buttons on collection cards
+  document.querySelectorAll('.add-to-cart').forEach(btn => {
+    btn.addEventListener('click', () => addToCart(parseInt(btn.dataset.productId)));
+  });
+</script>
+</body>
+>>>>>>> 920a2e00327bdb3a150cabf0f29518a4fc80d71d
 </html>

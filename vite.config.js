@@ -3,5 +3,5 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
-  base: '/Concord-Rugs-React/',   // ← must match your GitHub repo name exactly
+  base: '/concord-rugs/',   // ← must match your GitHub repo name exactly
 })
